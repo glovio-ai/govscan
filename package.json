@@ -1,0 +1,53 @@
+{
+  "name": "@glovio/a11y-scanner",
+  "version": "0.1.0",
+  "description": "Open-source accessibility scanner: axe-core across a site, WCAG-mapped JSON + HTML reports, CI gate.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "a11y-scanner": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "tsx src/cli.ts",
+    "build": "tsup",
+    "test": "vitest run --exclude '**/*.integration.test.ts'",
+    "test:integration": "vitest run integration",
+    "test:all": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "4.10.2",
+    "axe-core": "4.12.1",
+    "commander": "12.1.0",
+    "fast-xml-parser": "^5.8.0",
+    "playwright": "^1.60.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.2",
+    "tsup": "8.3.5",
+    "tsx": "4.19.2",
+    "typescript": "5.7.2",
+    "vitest": "2.1.8"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/glovio-ai/govscan.git"
+  },
+  "homepage": "https://github.com/glovio-ai/govscan#readme"
+}
